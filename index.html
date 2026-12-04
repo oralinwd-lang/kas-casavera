@@ -466,6 +466,39 @@ nav.bar-nav button.on svg { filter: none; }
 .tip { background: rgba(255,255,255,.96); color: var(--fg); border-color: var(--line); box-shadow: 0 10px 24px -12px rgba(18,48,43,.4); }
 .toast { background: #12302b; color: #fff; border: 0; box-shadow: 0 14px 30px -12px rgba(18,48,43,.6); }
 .banner.load { background: var(--accent-soft); color: var(--accent); }
+
+/* ===== Gaya B: pita hijau di atas, kartu saldo putih ===== */
+.app { position: relative; }
+.app::before { content: ""; position: absolute; z-index: -1; left: 50%; transform: translateX(-50%); width: 100vw; top: 0; height: 168px; background: linear-gradient(135deg, #0b5a52, #13897b); clip-path: polygon(0 0,100% 0,100% 88%,93% 88%,86% 70%,79% 88%,64% 88%,57% 70%,50% 88%,36% 88%,29% 70%,22% 88%,0 88%); }
+.app::after { content: ""; position: absolute; z-index: -1; width: 240px; height: 240px; right: -40px; top: -110px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.22), transparent 68%); animation: drift1 10s ease-in-out infinite alternate; pointer-events: none; }
+.top, .top h1 .wm, .top small { color: #fff; } .logo .wm i { color: #ffc56b; }
+.logo svg rect { fill: rgba(255,255,255,.18); } .logo svg { filter: none; }
+#sapa { color: #d9fff6; } #sapa i { background: #7dffc2; }
+.top .chip { background: rgba(255,255,255,.16); color: #fff; border-color: rgba(255,255,255,.35); box-shadow: none; }
+.pick { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; position: static; }
+.pick select, .pick .chip { background: #fff; color: var(--fg); border-color: transparent; box-shadow: 0 6px 16px -10px rgba(0,40,35,.5); }
+.hero { background: #fff; color: var(--fg); border: 1px solid var(--line); box-shadow: 0 18px 40px -22px rgba(15,118,110,.55); }
+.hero::before { background: radial-gradient(circle, rgba(43,179,160,.12), transparent 66%); }
+.hero::after { background: linear-gradient(110deg, transparent 35%, rgba(43,179,160,.08) 50%, transparent 65%); background-size: 250% 100%; }
+.hero .lbl { opacity: 1; color: var(--muted); }
+.hero .big { color: #0b4f48; }
+.hero .mini { background: var(--bg); border: 1px solid var(--line); box-shadow: none; }
+.hero .mini:first-child b { color: var(--masuk); } .hero .mini:last-child b { color: var(--keluar); }
+.hero .eye { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.trend { background: var(--accent-soft); } .trend.up { color: var(--ok); } .trend.down { color: var(--bad); } .trend.flat { color: var(--muted); }
+.hero .aksi { display: grid; gap: 8px; }
+.hero .btn.light { padding: 15px; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 9px; letter-spacing: 0; }
+.hero .btn.light svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+.hero .btn.security { color: var(--accent); background: var(--accent-soft); border: 1px solid #c7e6de; box-shadow: none; }
+.cincin { display: flex; align-items: center; gap: 16px; }
+.ring { position: relative; width: 88px; height: 88px; flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 10; } .ring .rb { stroke: #e3eeeb; }
+.ring .rf { stroke: var(--pay); stroke-linecap: round; stroke-dasharray: 251; transition: stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1); }
+.ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 19px; }
+#v-iuran .stat { margin-top: 14px !important; }
+@media screen and (min-width: 1024px) { .app::before { height: 150px; } }
+@media (prefers-reduced-motion: reduce) { .app::after { animation: none; } .ring .rf { transition: none; } }
 </style>
 </head>
 <body>
@@ -1052,8 +1085,8 @@ nav.bar-nav button.on svg { filter: none; }
       '<div class="lbl"><span>Saldo kas saat ini</span><button class="eye" data-act="toggleSaldo">' + (S.sembunyi ? 'Tampilkan' : 'Sembunyikan') + '</button></div>' +
       '<div class="big"' + (S.sembunyi ? '' : ' data-key="saldo" data-count="' + d.saldoUtama + '"') + '>' + (S.sembunyi ? 'Rp ••••••' : rp(d.saldoUtama)) + '</div>' + tHtml +
       '<div class="row"><div class="mini"><span>Masuk ' + S.tahun + '</span><b data-key="masuk" data-count="' + d.uangMasuk + '">' + rp(d.uangMasuk) + '</b></div><div class="mini"><span>Keluar ' + S.tahun + '</span><b data-key="keluar" data-count="' + d.uangKeluar + '">' + rp(d.uangKeluar) + '</b></div></div>' +
-      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
-        '<button class="btn light" data-act="dana">BAYAR</button>' +
+      '<div class="aksi">' +
+        '<button class="btn light" data-act="dana"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Bayar iuran</button>' +
         '<button class="btn security" data-act="security">🛡️ Pos Security</button>' +
       '</div>' +
       '<div style="font-size:11px;opacity:.8">' + (d.audit ? 'Dibaca dari Google Sheet ' + esc(d.audit.waktuBaca) : '') + '</div>';
@@ -1074,14 +1107,13 @@ nav.bar-nav button.on svg { filter: none; }
     $('jIuran').textContent = 'Iuran ' + NAMA_BULAN[b] + ' ' + S.tahun;
     if (!S.d.warga.length) { $('v-iuran').innerHTML = '<div class="empty">Belum ada data warga untuk tahun ' + S.tahun + '.</div>'; return; }
     $('v-iuran').innerHTML =
-      '<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><b style="font-size:22px" data-key="pct" data-fmt="pct" data-count="' + (adaData ? pct : 0) + '">' + (adaData ? pct + '%' : '-') + '</b>' +
-      '<span class="note">' + (adaData ? lunas + ' dari ' + w.length + ' unit iuran sudah lunas' : 'Kolom bulan ini belum ada di sheet rekap') + '</span></div>' +
-      '<div class="bar" style="margin-top:8px"><div id="barIuran" style="width:' + (anim && !reduced() ? 0 : (adaData ? pct : 0)) + '%;transition:width 1.1s cubic-bezier(.2,.8,.2,1)"></div></div>' +
+      '<div class="cincin"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rb" cx="50" cy="50" r="40"/><circle class="rf" id="barIuran" cx="50" cy="50" r="40" style="stroke-dashoffset:' + (251 * (1 - ((anim && !reduced()) ? 0 : (adaData ? pct : 0)) / 100)) + '"/></svg><b data-key="pct" data-fmt="pct" data-count="' + (adaData ? pct : 0) + '">' + (adaData ? pct + '%' : '-') + '</b></div>' +
+      '<div><b style="font-size:16px;display:block">' + (adaData ? lunas + ' dari ' + w.length + ' rumah' : 'Belum ada data') + '</b><span class="note">' + (adaData ? 'sudah lunas bulan ini' : 'Kolom bulan ini belum ada di sheet rekap') + '</span></div></div>' +
       '<div class="stat" style="margin-top:10px"><div><small>Menunggak</small><b>' + tgk.length + ' warga</b></div><div><small>Total tunggakan</small><b>' + rp(tgkRp) + '</b></div></div>' +
       '<p class="note" style="margin:8px 0 0">Iuran ' + (isTarifKhusus ? NAMA_BULAN[b] + ' ' + S.tahun + ' <b>' + rp(tarifBulanIni) + '</b> (Tarif Khusus / Buka Kunci)' : rp(tarifBulanIni) + ' per bulan') + '. ' + (berjalan ? 'Bulan berjalan belum dihitung sebagai tunggakan. ' : '') + '</p>';
     if (anim && !reduced()) {
       var bi = $('barIuran'), tp = adaData ? pct : 0;
-      requestAnimationFrame(function () { requestAnimationFrame(function () { bi.style.width = tp + '%'; }); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { bi.style.strokeDashoffset = 251 * (1 - tp / 100); }); });
     }
     runCounts($('v-iuran'), !!anim && adaData);
   }
